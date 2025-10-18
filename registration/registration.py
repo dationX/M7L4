@@ -29,7 +29,7 @@ def authenticate_user(username, password):
         cursor = conn.cursor()
         cursor.execute('SELECT * FROM users WHERE username=? AND password=?', (username, password))
         return cursor.fetchone() is not None
-
+        
 def display_users():
     with sqlite3.connect(DB_NAME) as conn:
         cursor = conn.cursor()
@@ -54,6 +54,7 @@ def main():
         username = input("Введите логин: ")
         password = input("Введите пароль: ")
         if authenticate_user(username, password):
+            print(authenticate_user(username, password))
             print("Авторизация успешна.")
         else:
             print("Неверный логин или пароль.")

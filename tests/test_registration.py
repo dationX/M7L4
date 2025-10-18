@@ -1,7 +1,7 @@
 import pytest
 import sqlite3
 import os
-from registration.registration import create_db, add_user, authenticate_user, display_users
+from registration.registration import create_db, add_user, authenticate_user, display_users, user_choice
 
 @pytest.fixture(scope="module")
 def setup_database():
@@ -35,6 +35,23 @@ def test_add_new_user(setup_database, connection):
     cursor.execute("SELECT * FROM users WHERE username='testuser';")
     user = cursor.fetchone()
     assert user, "Пользователь должен быть добавлен в базу данных."
+
+def test_aunt_users(setup_database, connection):
+    result = authenticate_user('testuser', 'password123')
+    assert result == True
+
+def test_add_user_null(setup_database, connection):
+    result = add_user('anton', None, None)
+    assert result == False
+
+def test_display_users(setup_database, capsys): 
+    # Добавляем пользователя
+    add_user('Anton2', '13123@1.1', '123123paassword')
+    # Вызываем функцию display_user, чтобы проверить, что его добавили
+    display_users()
+    captured = capsys.readouterr()
+    # В captured находится результат, который вернула функция
+    assert 'Anton2' in captured.out
 
 # Возможные варианты тестов:
 """
